@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Changer</title>
+
+    <style>
+        body {
+            text-align: center;
+            margin-top: 100px;
+            font-family: Arial, sans-serif;
+            transition: 0.5s;
+        }
+
+        h1 {
+            color: black;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            background-color: blue;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 id="title">Xin chào!</h1>
+
+    <button onclick="changeColor()">
+        Change
+    </button>
+
+    <script>
+        function changeColor() {
+
+            // Mảng màu
+            let colors = ["red", "blue", "green", "orange", "purple", "pink"];
+
+            // Chọn màu ngẫu nhiên
+            let randomColor = colors[Math.floor(Math.random() * colors.length)];
+
+            // Đổi màu nền
+            document.body.style.backgroundColor = randomColor;
+
+            // Đổi nội dung chữ
+            document.getElementById("title").innerHTML =
+                "Màu hiện tại là " + randomColor;
+        }
+    </script>
+
+</body>
+</html>
